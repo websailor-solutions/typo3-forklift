@@ -12,15 +12,19 @@ RUN apk add --no-cache \
     zip \
     unzip \
     curl \
-    && rm -rf /var/cache/apk/*
+    icu-dev \
+    rsync \
+    && rm -rf /var/cache/apk/* \
+    && docker-php-ext-install intl
 
 # Composer installieren
 RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
 
 # Deployer installieren
-RUN curl -LO https://deployer.org/deployer.phar \
-    && chmod +x deployer.phar \
-    && mv deployer.phar /usr/local/bin/dep
+RUN composer global require deployer/deployer
+
+# TYPO3 Surf installieren
+RUN composer global require typo3/surf
 
 # PATH setzen für globale Composer-Binaries
 ENV PATH="$PATH:/root/.composer/vendor/bin"
