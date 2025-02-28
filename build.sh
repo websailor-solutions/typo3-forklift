@@ -3,28 +3,38 @@
 VERSION=${1:-"all"}
 VARIANT=${2:-"all"}
 
+# Wichtig! die Gitlab Registry mit Port 5050
+REGISTRY="gitlab.websailor.io:5050/docker-hub"
+
 # VERSIONS=("8.2" "8.3" "8.4")
 VERSIONS=("8.4")
 
 # VARIANTS=("alpine" "debian")
 VARIANTS=("alpine")
 
-# Falls eine spezielle Version oder Variante angegeben wurde, nur diese bauen
-if [ "$VERSION" != "all" ]; then
-    VERSIONS=("$VERSION")
+# Falls ein Parameter übergeben wurde, nur diese Version/Variante bauen
+if [ ! -z "$1" ]; then
+    VERSIONS=("$1")
 fi
 
-if [ "$VARIANT" != "all" ]; then
-    VARIANTS=("$VARIANT")
+if [ ! -z "$2" ]; then
+    VARIANTS=("$2")
 fi
 
 # Durch alle Versionen und Varianten iterieren
 for version in "${VERSIONS[@]}"; do
     for variant in "${VARIANTS[@]}"; do
-        IMAGE_NAME="typo3-forklift:${version}-${variant}"
+        IMAGE_NAME="$REGISTRY/typo3-forklift:${version}-${variant}"
         BUILD_DIR="${variant}-${version}"
+
         echo "🔨 Baue Image: ${IMAGE_NAME} aus ${BUILD_DIR}/Dockerfile..."
-        docker build -t ${IMAGE_NAME} ${BUILD_DIR}
+        docker build --platform linux/amd64 -t ${IMAGE_NAME} ${BUILD_DIR}
+
+        echo "🚀 Pushe Image: ${IMAGE_NAME} zur GitLab Registry..."
+        docker push ${IMAGE_NAME}
+
         echo "✅ Fertig: ${IMAGE_NAME}"
     done
 done
+
+echo "🎉 Alle Images erfolgreich gebaut und gepusht!"
