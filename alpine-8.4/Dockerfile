@@ -14,8 +14,12 @@ RUN apk add --no-cache \
     curl \
     icu-dev \
     rsync \
-    && rm -rf /var/cache/apk/* \
-    && docker-php-ext-install intl
+    freetype-dev \
+    libjpeg-turbo-dev \
+    libpng-dev \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-install gd intl \
+    && rm -rf /var/cache/apk/*
 
 # Composer installieren
 RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
