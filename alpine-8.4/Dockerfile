@@ -5,7 +5,8 @@ FROM php:8.4-cli-alpine
 WORKDIR /app
 
 # Notwendige Pakete installieren
-RUN apk add --no-cache \
+RUN set -eux; \
+    apk add --no-cache \
     bash \
     git \
     openssh-client \
