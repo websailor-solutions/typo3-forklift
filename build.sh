@@ -7,7 +7,7 @@ VARIANT=${2:-"all"}
 REGISTRY="gitlab.websailor.io:5050/docker-hub"
 
 # VERSIONS=("8.2" "8.3" "8.4")
-VERSIONS=("8.4")
+VERSIONS=("8.3" "8.4")
 
 # VARIANTS=("alpine" "debian")
 VARIANTS=("alpine")
