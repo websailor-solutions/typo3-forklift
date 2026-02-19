@@ -3,8 +3,9 @@
 VERSION=${1:-"all"}
 VARIANT=${2:-"all"}
 
-# Wichtig! die Gitlab Registry mit Port 5050
-REGISTRY="gitlab.websailor.io:5050/docker-hub"
+# GitHub Container Registry
+GITHUB_USER="websailor-solutions"
+REGISTRY="ghcr.io/${GITHUB_USER}"
 
 # VERSIONS=("8.2" "8.3" "8.4")
 VERSIONS=("8.3" "8.4")
@@ -30,7 +31,7 @@ for version in "${VERSIONS[@]}"; do
         echo "🔨 Baue Image: ${IMAGE_NAME} aus ${BUILD_DIR}/Dockerfile..."
         docker build --platform linux/amd64 -t ${IMAGE_NAME} ${BUILD_DIR}
 
-        echo "🚀 Pushe Image: ${IMAGE_NAME} zur GitLab Registry..."
+        echo "🚀 Pushe Image: ${IMAGE_NAME} zur Github Registry..."
         docker push ${IMAGE_NAME}
 
         echo "✅ Fertig: ${IMAGE_NAME}"

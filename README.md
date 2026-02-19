@@ -7,17 +7,15 @@ Docker Images in diversen PHP Versionen fürs Deployment einer TYPO3 Website. En
 - 8.3-alpine
 - 8.4-alpine
 
-## Anleitung fürs Hochladen ins Gitlab:
+## Anleitung fürs Hochladen in GitHub:
 
-Im Gitlab unter `User settings` einen `Access tokens` mit min. `read_registry,write_registry` erstellen, wobei `api` eigentlich auch ausreichen sollte.
+In Github unter `Settings` > `Developer settings` > `Personal access tokens` einen Token mit min. `write:packages` erstellen.
 
-Danach im Gitlab Docker Hub anmelden mit:
+Danach in der Github Container Registry anmelden mit:
 
 ```shell
-echo "TOKEN" | docker login gitlab.websailor.io:5050 -u USERNAME --password-stdin
+echo "<github-token>" | docker login ghcr.io -u <github-user> --password-stdin
 ```
-
-Wichtig ist hier der Port `:5050`, da die Anmeldung sonst an einem anderen Endpoint passiert!
 
 Danach einfach mit `./build.sh` alle Images bauen und pushen oder einzelne mit z.B.
 
