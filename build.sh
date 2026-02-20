@@ -8,7 +8,7 @@ GITHUB_USER="websailor-solutions"
 REGISTRY="ghcr.io/${GITHUB_USER}"
 
 # VERSIONS=("8.2" "8.3" "8.4")
-VERSIONS=("8.3" "8.4")
+VERSIONS=("8.3" "8.4" "8.5")
 
 # VARIANTS=("alpine" "debian")
 VARIANTS=("alpine")

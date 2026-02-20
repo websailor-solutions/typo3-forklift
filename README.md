@@ -8,6 +8,7 @@ Installiert sind Node (24 LTS) für Frontend Builds, Composer, TYPO3 Surf (v3.6)
 
 - 8.3-alpine
 - 8.4-alpine
+- 8.5-alpine
 
 ## Verwendung in der Gitlab CI/CD:
 
