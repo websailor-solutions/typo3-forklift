@@ -18,6 +18,8 @@ RUN set -eux; \
     freetype-dev \
     libjpeg-turbo-dev \
     libpng-dev \
+    nodejs \
+    npm \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-install gd intl \
     && rm -rf /var/cache/apk/*
@@ -26,10 +28,10 @@ RUN set -eux; \
 RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
 
 # Deployer installieren
-RUN composer global require deployer/deployer
+RUN composer global require deployer/deployer:^7.5
 
 # TYPO3 Surf installieren
-RUN composer global require typo3/surf
+RUN composer global require typo3/surf:^3.6
 
 # PATH setzen für globale Composer-Binaries
 ENV PATH="$PATH:/root/.composer/vendor/bin"
