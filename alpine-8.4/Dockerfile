@@ -1,3 +1,6 @@
+# Node 24 (LTS) aus dem offiziellen Image; auf 26 wechseln, sobald es LTS ist
+FROM node:24-alpine AS node
+
 # Alpine-basiertes PHP 8.4 CLI-Image
 FROM php:8.4-cli-alpine
 
@@ -18,11 +21,16 @@ RUN set -eux; \
     freetype-dev \
     libjpeg-turbo-dev \
     libpng-dev \
-    nodejs \
-    npm \
+    libstdc++ \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-install gd intl \
     && rm -rf /var/cache/apk/*
+
+# Node und npm aus dem node:24-alpine Image übernehmen
+COPY --from=node /usr/local/bin/node /usr/local/bin/node
+COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
+RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
+    && ln -s ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
 
 # Composer installieren
 RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
