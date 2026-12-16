@@ -2,7 +2,7 @@
 
 Docker Images mit diversen PHP Versionen fürs einfache und schnelle Deployment einer TYPO3 Website.
 
-Installiert sind Node (24 LTS) für Frontend Builds, Composer, TYPO3 Surf (v3.6) und Deployer (v7.5).
+Installiert sind Node (24 LTS) für Frontend Builds, Composer, TYPO3 Surf (v3.6) und Deployer (v8).
 
 ## Aktuelle PHP Versionen:
 

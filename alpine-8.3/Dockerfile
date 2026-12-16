@@ -27,11 +27,9 @@ RUN set -eux; \
 # Composer installieren
 RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
 
-# Deployer installieren
-RUN composer global require deployer/deployer:^7.5
-
-# TYPO3 Surf installieren
-RUN composer global require typo3/surf:^3.6
+# Deployer und TYPO3 Surf in einem Schritt installieren (Surf 3.6 erlaubt nur Symfony <= 7,
+# getrennt installiert würde Deployer 8 unter PHP >= 8.4 zuerst Symfony 8 wählen)
+RUN composer global require deployer/deployer:^8.0 typo3/surf:^3.6
 
 # PATH setzen für globale Composer-Binaries
 ENV PATH="$PATH:/root/.composer/vendor/bin"
